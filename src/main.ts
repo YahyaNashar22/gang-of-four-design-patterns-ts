@@ -1,27 +1,27 @@
-import Editor from "./behavioral/memento/Editor.js";
-import EditorHistory from "./behavioral/memento/EditorHistory.js";
+import Document from "./behavioral/state/Document.js";
+import { UserRoles } from "./behavioral/state/UserRolesEnum.js";
 
 class Main {
   public start(): void {
-    console.log("Started application");
+    console.log(`
+      -----------------------
+      | Started application |
+      -----------------------
+      \n
+      `);
   }
 
   public run(): void {
-    let editor  = new Editor();
-    let history = new EditorHistory(editor);
-    history.backup();
-    editor.title   = "New Title";
-    editor.content = "Changed the content";
-    history.backup();
-    history.showHistory();
-    console.log(editor.title, editor.content);
-    editor.title   = "Extra New";
-    editor.content = "New CHANGES";
-    history.backup();
-    console.log(editor.title, editor.content);
-    history.undo();
-    console.log(editor.title, editor.content);
-    history.showHistory();
+    const document = new Document(UserRoles.ADMIN);
+    document.state.getState();
+
+    document.state.publish();
+
+    document.state.getState();
+
+    document.state.publish();
+
+    document.state.getState();
   }
 }
 
