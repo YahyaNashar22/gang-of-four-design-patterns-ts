@@ -1,4 +1,4 @@
-import StatePattern from "./behavioral/state/Pattern.js";
+import StrategyPattern from "./behavioral/strategy/Pattern.js";
 
 class Main {
   public start(): void {
@@ -11,8 +11,8 @@ class Main {
   }
 
   public run(): void {
-   const State = new StatePattern();
-   State.run(); 
+    const strategy = new StrategyPattern();
+    strategy.run();
   }
 }
 
